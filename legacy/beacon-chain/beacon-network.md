@@ -228,16 +228,26 @@ beacon light client sync.
 # Definition of generalized index (gindex):
 # https://github.com/ethereum/consensus-specs/blob/d8cfdf2626c1219a40048f8fa3dd103ae8c0b040/ssz/merkle-proofs.md#generalized-merkle-tree-index
 HISTORICAL_SUMMARIES_GINDEX_ELECTRA* = get_generalized_index(BeaconState, 'historical_summaries') # = 91
+# From Gloas the BeaconState is a ProgressiveContainer (EIP-7688), which moves the field
+HISTORICAL_SUMMARIES_GINDEX_GLOAS* = get_generalized_index(BeaconState, 'historical_summaries') # = 2950
 
 HistoricalSummariesProof = Vector[Bytes32, floorlog2(HISTORICAL_SUMMARIES_GINDEX_ELECTRA)]
+HistoricalSummariesProofGloas = Vector[Bytes32, floorlog2(HISTORICAL_SUMMARIES_GINDEX_GLOAS)]
 
-# For Electra and onwards:
+# From Electra until Gloas (exclusive):
 historical_summaries_with_proof = Container(
     epoch: uint64,
     # HistoricalSummary object is defined in consensus specs:
     # https://github.com/ethereum/consensus-specs/blob/dev/specs/capella/beacon-chain.md#historicalsummary.
     historical_summaries: List(HistoricalSummary, limit=HISTORICAL_ROOTS_LIMIT),
     proof: HistoricalSummariesProof
+)
+
+# For Gloas and onwards:
+historical_summaries_with_proof = Container(
+    epoch: uint64,
+    historical_summaries: List(HistoricalSummary, limit=HISTORICAL_ROOTS_LIMIT),
+    proof: HistoricalSummariesProofGloas
 )
 
 historical_summaries_key   = Container(epoch: uint64)
