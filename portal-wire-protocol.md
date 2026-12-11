@@ -81,7 +81,7 @@ content_id = sha256(encoded_content_key)
 
 The transmission of data that is too large to fit a single packet is done using [uTP](https://www.bittorrent.org/beps/bep_0029.html).
 
-> The Portal wire protocol currently implements uTP over the `TALKREQ/TALKRESP` messages.  Future plans are to move to the [sub-protocol data transmission](https://github.com/ethereum/devp2p/issues/229) in order to use a protocol native mechanism for establishing packet streams between clients.
+> The Portal wire protocol currently implements uTP over the `TALKREQ/TALKRESP` messages.  Future plans are to move to the [sub-protocol data transmission](https://github.com/ethereum/network-specs/issues/229) in order to use a protocol native mechanism for establishing packet streams between clients.
 
 
 ## Request - Response Messages
