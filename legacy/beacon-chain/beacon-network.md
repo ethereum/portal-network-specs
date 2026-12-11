@@ -18,7 +18,7 @@ These data types allow a client to stay up-to-date with the beacon chain.
 To verify canonicalness of an execution block header older than ~27 hours, we need the ongoing `BeaconState` accumulator (state.historical_summaries) which stores Merkle roots of recent history logs.
 
 The Beacon Chain network is a [Kademlia](https://pdos.csail.mit.edu/~petar/papers/maymounkov-kademlia-lncs.pdf) DHT that forms an overlay network on top of
-the [Discovery v5](https://github.com/ethereum/devp2p/blob/master/discv5/discv5-wire.md) network. The term *overlay network* means that the beacon chain network operates
+the [Discovery v5](https://github.com/ethereum/network-specs/blob/master/discovery/discv5/discv5-wire.md) network. The term *overlay network* means that the beacon chain network operates
 with its routing table independent of the base Discovery v5 routing table and uses the extensible `TALKREQ` and `TALKRESP` messages from the base Discovery v5 protocol for communication.
 
 The `TALKREQ` and `TALKRESP` protocol messages are application-level messages whose contents are specific to the Beacon Chain Light Client network. We specify these messages below.
